@@ -1,0 +1,22 @@
+# Configuracion de asistentes y editores
+.claude/
+.agents/
+.cursorrules
+.clinerules
+CLAUDE.md
+copilot-instructions.md
+.vscode/
+.idea/
+*.iml
+*.local.*
+~$*
+
+# Java / Maven
+target/
+*.class
+hs_err_pid*.log
+replay_pid*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
