@@ -6,6 +6,7 @@ import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Queue;
 
 /**
  * Arbol general: cada nodo puede tener cualquier cantidad de hijos.
@@ -238,6 +239,86 @@ public class Tree<T extends Identificable> {
         for (TreeNode<T> child : node.getChildren()) {
             collectLeaves(child, result);
         }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Recorridos                                                           */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Recorrido en profundidad, preorden: primero el nodo y despues cada uno de
+     * sus hijos completos, de izquierda a derecha.
+     *
+     * <p>Una rama se agota hasta sus hojas antes de pasar a la siguiente: el
+     * resultado se lee como el indice de un libro (facultad, programa, semestre,
+     * asignaturas de ese semestre, y luego el siguiente semestre).</p>
+     */
+    public List<TreeVisit<T>> preorder() {
+        List<TreeVisit<T>> result = new ArrayList<>();
+        if (root != null) {
+            preorder(root, 0, result);
+        }
+        return result;
+    }
+
+    private void preorder(TreeNode<T> node, int level, List<TreeVisit<T>> result) {
+        result.add(new TreeVisit<>(node.getData(), level));
+        for (TreeNode<T> child : node.getChildren()) {
+            preorder(child, level + 1, result);
+        }
+    }
+
+    /**
+     * Recorrido en profundidad, postorden: primero todos los hijos y al final el
+     * nodo. Los nodos aparecen despues de todo su contenido; la raiz sale ultima.
+     *
+     * <p>Es el orden en que habria que cerrar la estructura sin dejar nada
+     * colgando: las unidades antes que su asignatura, las asignaturas antes que
+     * su semestre.</p>
+     */
+    public List<TreeVisit<T>> postorder() {
+        List<TreeVisit<T>> result = new ArrayList<>();
+        if (root != null) {
+            postorder(root, 0, result);
+        }
+        return result;
+    }
+
+    private void postorder(TreeNode<T> node, int level, List<TreeVisit<T>> result) {
+        for (TreeNode<T> child : node.getChildren()) {
+            postorder(child, level + 1, result);
+        }
+        result.add(new TreeVisit<>(node.getData(), level));
+    }
+
+    /**
+     * Recorrido por niveles (anchura) con una cola.
+     *
+     * <p>Se encola la raiz; cada vez que se saca un nodo se encolan sus hijos.
+     * Como la cola es FIFO, todos los nodos del nivel k salen antes que cualquiera
+     * del nivel k+1. Se devuelve un grupo por nivel para que se vea esa propiedad:
+     * primero la facultad, luego los programas, luego todos los semestres...</p>
+     */
+    public List<List<T>> levelOrder() {
+        List<List<T>> levels = new ArrayList<>();
+        if (root == null) {
+            return levels;
+        }
+        Queue<TreeNode<T>> queue = new ArrayDeque<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int nodesInLevel = queue.size();
+            List<T> level = new ArrayList<>(nodesInLevel);
+            for (int i = 0; i < nodesInLevel; i++) {
+                TreeNode<T> node = queue.poll();
+                level.add(node.getData());
+                for (TreeNode<T> child : node.getChildren()) {
+                    queue.offer(child);
+                }
+            }
+            levels.add(level);
+        }
+        return levels;
     }
 
     private TreeNode<T> require(String code) {
