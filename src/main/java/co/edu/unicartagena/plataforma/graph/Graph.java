@@ -1,10 +1,14 @@
 package co.edu.unicartagena.plataforma.graph;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 import java.util.Set;
 
 /**
@@ -162,6 +166,84 @@ public class Graph<T> {
     /** Grado de entrada: cuantas listas lo contienen. */
     public int inDegree(T vertex) {
         return predecessors(vertex).size();
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Recorridos                                                           */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Breadth-First Search (recorrido en anchura) con una cola.
+     *
+     * <ol>
+     *   <li>Se marca el origen como visitado y se encola.</li>
+     *   <li>Se saca el primero de la cola y se revisa su lista de adyacencia.</li>
+     *   <li>Cada vecino no visitado se marca, se registra a distancia + 1 y se
+     *       encola al final.</li>
+     * </ol>
+     *
+     * <p>Como la cola es FIFO, todos los vertices a distancia k se procesan antes
+     * que cualquiera a distancia k+1: el recorrido avanza por niveles. Se marca al
+     * encolar (no al sacar) para no encolar dos veces el mismo vertice.</p>
+     */
+    public List<GraphVisit<T>> bfs(T start) {
+        requireVertex(start);
+        List<GraphVisit<T>> visits = new ArrayList<>();
+        Map<T, Integer> distance = new HashMap<>();
+        Queue<T> queue = new ArrayDeque<>();
+
+        distance.put(start, 0);
+        visits.add(new GraphVisit<>(start, 0, null));
+        queue.offer(start);
+        while (!queue.isEmpty()) {
+            T current = queue.poll();
+            for (T neighbor : adjacency.get(current)) {
+                if (!distance.containsKey(neighbor)) {
+                    int d = distance.get(current) + 1;
+                    distance.put(neighbor, d);
+                    visits.add(new GraphVisit<>(neighbor, d, current));
+                    queue.offer(neighbor);
+                }
+            }
+        }
+        return visits;
+    }
+
+    /** BFS agrupado por niveles de distancia: nivel 0 el origen, nivel 1 sus vecinos... */
+    public List<List<T>> bfsLevels(T start) {
+        List<List<T>> levels = new ArrayList<>();
+        for (GraphVisit<T> visit : bfs(start)) {
+            if (visit.depth() == levels.size()) {
+                levels.add(new ArrayList<>());
+            }
+            levels.get(visit.depth()).add(visit.vertex());
+        }
+        return levels;
+    }
+
+    /**
+     * Depth-First Search (recorrido en profundidad), recursivo.
+     *
+     * <p>Desde el vertice actual se toma el primer vecino no visitado y se baja
+     * por el inmediatamente, sin mirar los demas; solo cuando esa rama se agota
+     * (no quedan vecinos sin visitar) la recursion regresa y prueba el siguiente
+     * vecino. La pila es la propia pila de llamadas de Java.</p>
+     */
+    public List<GraphVisit<T>> dfs(T start) {
+        requireVertex(start);
+        List<GraphVisit<T>> visits = new ArrayList<>();
+        dfs(start, null, 0, new HashSet<>(), visits);
+        return visits;
+    }
+
+    private void dfs(T current, T from, int depth, Set<T> visited, List<GraphVisit<T>> visits) {
+        visited.add(current);
+        visits.add(new GraphVisit<>(current, depth, from));
+        for (T neighbor : adjacency.get(current)) {
+            if (!visited.contains(neighbor)) {
+                dfs(neighbor, current, depth + 1, visited, visits);
+            }
+        }
     }
 
     private List<T> requireVertex(T vertex) {
