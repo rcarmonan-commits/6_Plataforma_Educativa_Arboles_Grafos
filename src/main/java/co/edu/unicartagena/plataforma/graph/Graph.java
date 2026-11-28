@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
@@ -244,6 +245,248 @@ public class Graph<T> {
                 dfs(neighbor, current, depth + 1, visited, visits);
             }
         }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Caminos                                                              */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Camino con la menor cantidad de aristas de {@code from} a {@code to}.
+     *
+     * <p>Es un BFS que, ademas, recuerda en {@code parent} desde que vertice se
+     * descubrio cada uno. Como BFS llega primero por el camino mas corto, al
+     * alcanzar el destino basta seguir {@code parent} hacia atras hasta el origen
+     * y voltear la lista. Si la cola se vacia sin llegar, no hay camino.</p>
+     *
+     * @return el camino, origen y destino incluidos; vacio si no existe
+     */
+    public List<T> shortestPath(T from, T to) {
+        requireVertex(from);
+        requireVertex(to);
+        Map<T, T> parent = new HashMap<>();
+        Set<T> visited = new HashSet<>();
+        Queue<T> queue = new ArrayDeque<>();
+        visited.add(from);
+        queue.offer(from);
+        while (!queue.isEmpty()) {
+            T current = queue.poll();
+            if (current.equals(to)) {
+                return rebuildPath(parent, from, to);
+            }
+            for (T neighbor : adjacency.get(current)) {
+                if (visited.add(neighbor)) {
+                    parent.put(neighbor, current);
+                    queue.offer(neighbor);
+                }
+            }
+        }
+        return List.of();
+    }
+
+    /** Existe camino si el BFS desde {@code from} alcanza a {@code to}. */
+    public boolean hasPath(T from, T to) {
+        return !shortestPath(from, to).isEmpty();
+    }
+
+    private List<T> rebuildPath(Map<T, T> parent, T from, T to) {
+        LinkedList<T> path = new LinkedList<>();
+        for (T step = to; step != null; step = parent.get(step)) {
+            path.addFirst(step);
+            if (step.equals(from)) {
+                break;
+            }
+        }
+        return path;
+    }
+
+    /**
+     * Todos los vertices desde los que se puede llegar a {@code vertex}
+     * (sus antecesores directos e indirectos), por niveles de distancia.
+     *
+     * <p>Es un BFS sobre las aristas al reves: desde el vertice se va a sus
+     * predecesores, luego a los predecesores de esos, etc.</p>
+     */
+    public List<List<T>> ancestorsByLevel(T vertex) {
+        requireVertex(vertex);
+        List<List<T>> levels = new ArrayList<>();
+        Set<T> visited = new HashSet<>();
+        visited.add(vertex);
+        List<T> frontier = List.of(vertex);
+        while (true) {
+            List<T> next = new ArrayList<>();
+            for (T current : frontier) {
+                for (T predecessor : predecessors(current)) {
+                    if (visited.add(predecessor)) {
+                        next.add(predecessor);
+                    }
+                }
+            }
+            if (next.isEmpty()) {
+                return levels;
+            }
+            levels.add(next);
+            frontier = next;
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Ciclos y orden topologico                                            */
+    /* ------------------------------------------------------------------ */
+
+    private enum Color { BLANCO, GRIS, NEGRO }
+
+    /**
+     * Busca un ciclo dirigido con DFS de tres colores.
+     *
+     * <p>BLANCO = no visitado, GRIS = en la rama actual (todavia en la pila de
+     * llamadas), NEGRO = terminado. Si desde un vertice GRIS se encuentra una
+     * arista hacia otro vertice GRIS, esa arista regresa a la rama que se esta
+     * explorando: hay un ciclo. Se reconstruye siguiendo {@code parent}.</p>
+     *
+     * @return los vertices del ciclo, repitiendo el primero al final; vacio si no hay
+     */
+    public List<T> findCycle() {
+        Map<T, Color> color = new HashMap<>();
+        Map<T, T> parent = new HashMap<>();
+        for (T vertex : adjacency.keySet()) {
+            color.put(vertex, Color.BLANCO);
+        }
+        for (T vertex : adjacency.keySet()) {
+            if (color.get(vertex) == Color.BLANCO) {
+                List<T> cycle = findCycle(vertex, color, parent);
+                if (!cycle.isEmpty()) {
+                    return cycle;
+                }
+            }
+        }
+        return List.of();
+    }
+
+    private List<T> findCycle(T current, Map<T, Color> color, Map<T, T> parent) {
+        color.put(current, Color.GRIS);
+        for (T neighbor : adjacency.get(current)) {
+            if (color.get(neighbor) == Color.GRIS) {
+                LinkedList<T> cycle = new LinkedList<>();
+                cycle.add(neighbor);
+                for (T step = current; !step.equals(neighbor); step = parent.get(step)) {
+                    cycle.addFirst(step);
+                }
+                cycle.addFirst(neighbor);
+                return cycle;
+            }
+            if (color.get(neighbor) == Color.BLANCO) {
+                parent.put(neighbor, current);
+                List<T> cycle = findCycle(neighbor, color, parent);
+                if (!cycle.isEmpty()) {
+                    return cycle;
+                }
+            }
+        }
+        color.put(current, Color.NEGRO);
+        return List.of();
+    }
+
+    public boolean hasCycle() {
+        return !findCycle().isEmpty();
+    }
+
+    /**
+     * Ciclo que se formaria al agregar {@code from -> to}, sin agregarla.
+     *
+     * <p>La arista nueva cierra un ciclo si y solo si ya existe un camino de
+     * {@code to} a {@code from}. Ese camino, mas la arista nueva, es el ciclo.</p>
+     */
+    public List<T> cycleIfAdded(T from, T to) {
+        List<T> back = shortestPath(to, from);
+        if (back.isEmpty()) {
+            return List.of();
+        }
+        List<T> cycle = new ArrayList<>(back);
+        cycle.add(to);
+        return cycle;
+    }
+
+    /**
+     * Orden topologico (algoritmo de Kahn): un orden de los vertices en el que
+     * cada arista {@code A -> B} deja a A antes que B.
+     *
+     * <p>Se encolan los vertices con grado de entrada 0; al sacar uno se "borran"
+     * sus aristas de salida restando 1 al grado de entrada de sus vecinos, y los
+     * que llegan a 0 se encolan. Si al final no salieron todos, los que quedaron
+     * forman o dependen de un ciclo y no existe orden.</p>
+     *
+     * @return el orden, o vacio si el grafo tiene ciclos
+     */
+    public List<T> topologicalOrder() {
+        Map<T, Integer> inDegree = new LinkedHashMap<>();
+        for (T vertex : adjacency.keySet()) {
+            inDegree.put(vertex, 0);
+        }
+        for (List<T> neighbors : adjacency.values()) {
+            for (T neighbor : neighbors) {
+                inDegree.merge(neighbor, 1, Integer::sum);
+            }
+        }
+        Queue<T> queue = new ArrayDeque<>();
+        inDegree.forEach((vertex, degree) -> {
+            if (degree == 0) {
+                queue.offer(vertex);
+            }
+        });
+        List<T> order = new ArrayList<>();
+        while (!queue.isEmpty()) {
+            T current = queue.poll();
+            order.add(current);
+            for (T neighbor : adjacency.get(current)) {
+                if (inDegree.merge(neighbor, -1, Integer::sum) == 0) {
+                    queue.offer(neighbor);
+                }
+            }
+        }
+        return order.size() == adjacency.size() ? order : List.of();
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Componentes                                                          */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Componentes conexos ignorando la direccion de las aristas (debilmente
+     * conexos). Muestra grupos de vertices sin ninguna relacion entre si, por
+     * ejemplo las asignaturas de dos programas distintos o una electiva aislada.
+     */
+    public List<List<T>> weaklyConnectedComponents() {
+        Map<T, List<T>> undirected = new LinkedHashMap<>();
+        for (T vertex : adjacency.keySet()) {
+            undirected.put(vertex, new ArrayList<>());
+        }
+        adjacency.forEach((vertex, neighbors) -> {
+            for (T neighbor : neighbors) {
+                undirected.get(vertex).add(neighbor);
+                undirected.get(neighbor).add(vertex);
+            }
+        });
+        List<List<T>> components = new ArrayList<>();
+        Set<T> visited = new HashSet<>();
+        for (T vertex : undirected.keySet()) {
+            if (visited.add(vertex)) {
+                List<T> component = new ArrayList<>();
+                Queue<T> queue = new ArrayDeque<>();
+                queue.offer(vertex);
+                while (!queue.isEmpty()) {
+                    T current = queue.poll();
+                    component.add(current);
+                    for (T neighbor : undirected.get(current)) {
+                        if (visited.add(neighbor)) {
+                            queue.offer(neighbor);
+                        }
+                    }
+                }
+                components.add(component);
+            }
+        }
+        return components;
     }
 
     private List<T> requireVertex(T vertex) {
