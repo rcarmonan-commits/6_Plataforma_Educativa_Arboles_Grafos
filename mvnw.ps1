@@ -22,6 +22,10 @@ if (-not (Test-Path $MavenCmd)) {
     if (-not (Test-Path $MavenCache)) {
         New-Item -ItemType Directory -Path $MavenCache -Force | Out-Null
     }
+    # PowerShell 5.1 en Windows 10 puede negociar TLS 1.0 (Maven Central exige 1.2) y su
+    # barra de progreso vuelve lentisima la descarga: se agrega TLS 1.2 y se oculta la barra.
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $ProgressPreference = 'SilentlyContinue'
     Invoke-WebRequest -Uri $DistUrl -OutFile $DistZip
     Expand-Archive -Path $DistZip -DestinationPath $MavenCache -Force
     Remove-Item $DistZip -Force

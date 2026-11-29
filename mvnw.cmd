@@ -21,9 +21,11 @@ if exist "%MAVEN_CMD%" goto :run_maven
 
 echo Descargando Apache Maven %MAVEN_VERSION% en %MAVEN_HOME% ...
 if not exist "%MAVEN_CACHE%" mkdir "%MAVEN_CACHE%"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri '%DIST_URL%' -OutFile '%DIST_ZIP%'"
+@REM PowerShell 5.1 en Windows 10 puede negociar TLS 1.0 (Maven Central exige 1.2) y su barra
+@REM de progreso vuelve lentisima la descarga: se agrega TLS 1.2 y se oculta la barra.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -Uri '%DIST_URL%' -OutFile '%DIST_ZIP%'"
 if errorlevel 1 goto :download_fail
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Path '%DIST_ZIP%' -DestinationPath '%MAVEN_CACHE%' -Force"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference = 'SilentlyContinue'; Expand-Archive -Path '%DIST_ZIP%' -DestinationPath '%MAVEN_CACHE%' -Force"
 if errorlevel 1 goto :download_fail
 del "%DIST_ZIP%" 2>nul
 echo Maven %MAVEN_VERSION% descargado correctamente.
