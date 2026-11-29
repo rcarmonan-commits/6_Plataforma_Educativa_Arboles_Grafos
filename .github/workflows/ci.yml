@@ -1,0 +1,48 @@
+# Integracion continua.
+# - Pruebas con Java 17 (la version minima que pide el proyecto) y con las LTS siguientes:
+#   si pasa en 17, 21 y 25, funciona "de la minima hacia arriba".
+# - Imagen Docker: se construye (corre las pruebas dentro) y se ejecuta el menu con una entrada fija.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    name: Pruebas con Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '21', '25']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Compilar y probar con el wrapper del proyecto
+        run: sh ./mvnw -B package
+      - name: Ejecutar el menu con la memoria minima (64 MB)
+        run: |
+          printf '2\n0\n' | java -Xmx64m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 \
+            -Dsun.stdout.encoding=UTF-8 -Dstdout.encoding=UTF-8 \
+            -jar target/plataforma-educativa.jar | tee salida.txt
+          grep -q "40 elementos, altura 4" salida.txt
+
+  docker:
+    name: Imagen Docker (Java 17)
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir la imagen (incluye las pruebas)
+        run: docker build -t plataforma-educativa .
+      - name: Ejecutar el menu dentro del contenedor
+        run: |
+          printf '2\n0\n' | docker run -i --rm plataforma-educativa | tee salida.txt
+          grep -q "40 elementos, altura 4" salida.txt
