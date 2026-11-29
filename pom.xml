@@ -57,7 +57,7 @@
                 <version>3.2.5</version>
                 <configuration>
                     <!-- Heap acotado: el proyecto es pequeno y debe correr en equipos con poca RAM. -->
-                    <argLine>-Xmx256m -XX:+UseSerialGC</argLine>
+                    <argLine>-Xmx128m -XX:+UseSerialGC -XX:TieredStopAtLevel=1</argLine>
                 </configuration>
             </plugin>
             <plugin>
