@@ -20,3 +20,6 @@ replay_pid*.log
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Imagenes que genera la opcion 25 del menu (se regeneran cuando se necesitan)
+diagramas/
