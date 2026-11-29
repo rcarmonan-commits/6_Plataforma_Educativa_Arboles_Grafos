@@ -104,10 +104,25 @@ Requisito: **JDK 17 o posterior**. Maven **no** hace falta: el proyecto trae Mav
 | En la nube | Abrir el repositorio en **GitHub Codespaces** (usa `.devcontainer/`) y ejecutar `./run.sh` |
 | Desde un IDE | Abrir la carpeta como proyecto Maven y ejecutar `co.edu.unicartagena.plataforma.Main` |
 
-Los scripts buscan el JDK en `JAVA_HOME`, en el `PATH` y en las carpetas de instalación habituales, y
-ajustan la consola a UTF-8 solo mientras corre la aplicación.
+Los scripts buscan el JDK en `JAVA_HOME`, en el `PATH` y en las carpetas de instalación habituales,
+**solo compilan si el código cambió** y ajustan la consola a UTF-8 solo mientras corre la aplicación.
 
 Pruebas automáticas: `.\mvnw.cmd test` (Windows) o `./mvnw test`. Son **47 pruebas JUnit 5**: árbol, grafo, integración, dibujos y lectura de la consola.
+La integración continua (`.github/workflows/ci.yml`) las corre con **Java 17, 21 y 25** y construye y ejecuta la imagen Docker.
+
+### Requisitos mínimos y consumo medido
+
+Pensado para equipos modestos, como un portátil Intel Core i3 de 2 núcleos con 8 GB de RAM. Las cifras
+se midieron con un JDK 17 en Windows:
+
+| | Mínimo | Medido con Java 17 |
+|---|---|---|
+| Java | **JDK 17** (cualquier versión posterior también sirve: probado con 17, 21, 22 y 25) | Bytecode de Java 17 (`release 17`) |
+| Windows | Windows 10 con Windows PowerShell 5.1 (no necesita PowerShell 7) | `run.ps1` probado en 5.1 |
+| Maven | No hace falta: lo descarga el wrapper la primera vez (necesita internet una vez) | Descarga de 9 MB con TLS 1.2 |
+| Memoria de la aplicación | `-Xmx64m` | La sesión completa usa unos **42 MB** reales y funciona hasta con 16 MB de heap |
+| Memoria al compilar y probar | Maven `-Xmx256m`, pruebas `-Xmx128m` | Unos **320 MB** en total, **22 s** |
+| Arranque sin cambios en el código | — | Unos **5 s** con `.\run.ps1` (no recompila) |
 
 ## 6. Menú
 
