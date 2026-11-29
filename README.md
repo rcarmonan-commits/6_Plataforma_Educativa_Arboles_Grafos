@@ -1,5 +1,7 @@
 # Plataforma Educativa: árboles y grafos
 
+[![CI](https://github.com/rcarmonan-commits/6_Plataforma_Educativa_Arboles_Grafos/actions/workflows/ci.yml/badge.svg)](https://github.com/rcarmonan-commits/6_Plataforma_Educativa_Arboles_Grafos/actions/workflows/ci.yml)
+
 **Estructuras de Datos, Unidad 4 (examen final).** Universidad de Cartagena, Ingeniería de Software.
 **Caso 6: Plataforma Educativa.** Estudiante: Rosary Elyn Carmona Navarro.
 
@@ -126,6 +128,10 @@ se midieron con un JDK 17 en Windows:
 
 ## 6. Menú
 
+Así arranca la aplicación (captura real de la consola):
+
+![Menú de la aplicación](docs/img/menu.png)
+
 | # | Opción | Estructura |
 |---|---|---|
 | 1 | Registrar programa, semestre, asignatura o unidad | Árbol: insertar bajo un padre |
@@ -152,7 +158,7 @@ se midieron con un JDK 17 en Windows:
 | 22 | Grupos de asignaturas sin relación entre sí | Grafo: componentes |
 | 23 | Información completa del sistema | Ambos, incluida la lista de adyacencia |
 | 24 | Comparar BFS y DFS desde la misma asignatura | Grafo |
-| 25 | Exportar diagramas | Ambos: imágenes SVG y fuente Mermaid en la carpeta `diagramas/` |
+| 25 | Exportar imágenes del árbol y del grafo | Ambos: `arbol.svg` y `grafo.svg` en la carpeta `diagramas/` (no se versiona) |
 
 ## 7. Organización del código
 
@@ -161,7 +167,7 @@ src/main/java/co/edu/unicartagena/plataforma/
 ├── model/     Entidades del dominio: Facultad, Programa, Semestre, Asignatura, UnidadAcademica
 ├── tree/      Árbol general propio: TreeNode, Tree, TreeVisit, TreePrinter, Identificable
 ├── graph/     Grafo dirigido propio con lista de adyacencia: Graph, GraphVisit
-├── service/   Lógica que integra ambas estructuras: PlataformaEducativa, DibujoSvg, ExportadorDiagramas
+├── service/   Lógica que integra ambas estructuras: PlataformaEducativa, DibujoSvg y los tipos de resultado
 ├── data/      Datos de demostración de la facultad: DatosIniciales
 ├── ui/        Interacción por consola: MenuPlataforma, Consola
 └── Main.java  Solo conecta datos y menú
