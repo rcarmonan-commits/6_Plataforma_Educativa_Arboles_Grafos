@@ -1,7 +1,7 @@
 #!/bin/sh
 # Compila y ejecuta la Plataforma Educativa en Linux, macOS o Git Bash, sin Docker.
 #
-# Uso:   ./run.sh            (compila y abre el menu)
+# Uso:   ./run.sh            (compila solo si hace falta y abre el menu)
 #        ./run.sh --pruebas  (ejecuta antes las pruebas JUnit)
 #
 # Requisito: JDK 17 o posterior. Maven NO hace falta: lo descarga mvnw.
@@ -32,11 +32,19 @@ fi
 export JAVA_HOME="$(cd "$(dirname "$JAVA_BIN")/.." && pwd)"
 echo "JDK: $JAVA_HOME (version $(version_de "$JAVA_BIN"))"
 
+JAR=target/plataforma-educativa.jar
+# Solo se compila si hace falta: si ningun archivo de src/ ni el pom es mas nuevo que el jar.
 if [ "$1" = "--pruebas" ]; then
   shift
   sh ./mvnw -q package
-else
+elif [ ! -f "$JAR" ] || [ -n "$(find src pom.xml -newer "$JAR" -type f 2>/dev/null | head -1)" ]; then
   sh ./mvnw -q package -DskipTests
+else
+  echo "El programa ya esta compilado y al dia: se abre sin recompilar."
 fi
 
-exec "$JAVA_BIN" -Xmx256m -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dstdin.encoding=UTF-8 -jar target/plataforma-educativa.jar "$@"
+# Memoria minima medida (ver run.ps1): 64 MB de heap, recolector simple y compilacion rapida.
+# stdout.encoding existe desde Java 19; Java 17 usa sun.stdout.encoding: se pasan las dos.
+exec "$JAVA_BIN" -Xmx64m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 \
+  -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dstdin.encoding=UTF-8 \
+  -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -jar "$JAR" "$@"
