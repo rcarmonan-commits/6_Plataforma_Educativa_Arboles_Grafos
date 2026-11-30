@@ -17,7 +17,8 @@ import co.edu.unicartagena.plataforma.service.PlataformaEducativa;
  * vertices con varias conexiones (POO, MDI, EDD), rutas alternativas
  * (MDI -> AAL directo o MDI -> EDD -> AAL; POO -> IS1 directo o
  * POO -> BD1 -> IS1), cadenas de mas de dos aristas (IPR -> POO -> EDD -> AAL),
- * una asignatura aislada (ETI) y dos grupos sin relacion (Software y Civil).</p>
+ * una asignatura aislada (ETI) y grupos sin relacion entre si (Software y dos
+ * de Civil).</p>
  */
 public final class DatosIniciales {
 
