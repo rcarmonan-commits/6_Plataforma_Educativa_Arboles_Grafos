@@ -85,6 +85,16 @@ public class Graph<T> {
         return Collections.unmodifiableSet(adjacency.keySet());
     }
 
+    /**
+     * Vista de solo lectura de la lista de adyacencia, para mostrarla tal como
+     * esta guardada: cada vertice con la lista de vertices a los que apunta.
+     */
+    public Map<T, List<T>> adjacencyView() {
+        Map<T, List<T>> view = new LinkedHashMap<>();
+        adjacency.forEach((vertex, neighbors) -> view.put(vertex, Collections.unmodifiableList(neighbors)));
+        return Collections.unmodifiableMap(view);
+    }
+
     public int vertexCount() {
         return adjacency.size();
     }

@@ -16,6 +16,7 @@ import co.edu.unicartagena.plataforma.tree.TreeVisit;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -301,6 +302,11 @@ public class PlataformaEducativa {
 
     public List<Asignatura> asignaturas() {
         return new ArrayList<>(prerrequisitos.vertices());
+    }
+
+    /** La lista de adyacencia tal como esta guardada en el grafo. */
+    public Map<Asignatura, List<Asignatura>> listaAdyacencia() {
+        return prerrequisitos.adjacencyView();
     }
 
     public int totalAsignaturas() {
