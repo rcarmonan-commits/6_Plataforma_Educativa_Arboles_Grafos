@@ -22,7 +22,7 @@ public class Asignatura extends ElementoAcademico {
 
     public void setCreditos(int creditos) {
         if (creditos < 1) {
-            throw new IllegalArgumentException("Los creditos deben ser 1 o mas");
+            throw new IllegalArgumentException("Los créditos deben ser 1 o más");
         }
         this.creditos = creditos;
     }
@@ -34,6 +34,6 @@ public class Asignatura extends ElementoAcademico {
 
     @Override
     public String detalle() {
-        return creditos + " creditos";
+        return creditos + " créditos";
     }
 }

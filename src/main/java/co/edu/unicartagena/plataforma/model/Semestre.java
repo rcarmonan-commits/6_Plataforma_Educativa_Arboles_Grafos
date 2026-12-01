@@ -8,7 +8,7 @@ public class Semestre extends ElementoAcademico {
     public Semestre(String codigo, String nombre, int numero) {
         super(codigo, nombre);
         if (numero < 1) {
-            throw new IllegalArgumentException("El numero de semestre debe ser 1 o mayor");
+            throw new IllegalArgumentException("El número de semestre debe ser 1 o mayor");
         }
         this.numero = numero;
     }

@@ -66,7 +66,7 @@ public class PlataformaEducativa {
 
     public ElementoAcademico buscarObligatorio(String codigo) {
         return buscar(codigo).orElseThrow(
-                () -> new IllegalArgumentException("No existe ningun elemento con el codigo " + codigo));
+                () -> new IllegalArgumentException("No existe ningún elemento con el código " + codigo));
     }
 
     /**
@@ -94,7 +94,7 @@ public class PlataformaEducativa {
             } else if (elemento instanceof UnidadAcademica unidad) {
                 unidad.setTemas(dato);
             } else {
-                throw new IllegalArgumentException("El numero de un semestre no se modifica");
+                throw new IllegalArgumentException("El número de un semestre no se modifica");
             }
         }
         return elemento;
@@ -345,16 +345,16 @@ public class PlataformaEducativa {
         Optional<Programa> programaPre = programaDe(prerrequisito);
         Optional<Programa> programaDestino = programaDe(destino);
         if (!programaPre.equals(programaDestino)) {
-            return Optional.of("Atencion: " + prerrequisito.getCodigo() + " y " + destino.getCodigo()
+            return Optional.of("Atención: " + prerrequisito.getCodigo() + " y " + destino.getCodigo()
                     + " pertenecen a programas distintos.");
         }
         Optional<Semestre> semestrePre = semestreDe(prerrequisito);
         Optional<Semestre> semestreDestino = semestreDe(destino);
         if (semestrePre.isPresent() && semestreDestino.isPresent()
                 && semestrePre.get().getNumero() >= semestreDestino.get().getNumero()) {
-            return Optional.of("Atencion: " + prerrequisito.getCodigo() + " esta en el semestre "
+            return Optional.of("Atención: " + prerrequisito.getCodigo() + " está en el semestre "
                     + semestrePre.get().getNumero() + " y " + destino.getCodigo() + " en el "
-                    + semestreDestino.get().getNumero() + "; el prerrequisito deberia ir en un semestre anterior.");
+                    + semestreDestino.get().getNumero() + "; el prerrequisito debería ir en un semestre anterior.");
         }
         return Optional.empty();
     }
@@ -362,7 +362,7 @@ public class PlataformaEducativa {
     private void validarNoEsRaiz(String codigo) {
         ElementoAcademico elemento = buscarObligatorio(codigo);
         if (estructura.parent(elemento.getCodigo()).isEmpty()) {
-            throw new IllegalArgumentException("La facultad es la raiz de la estructura y no se puede eliminar");
+            throw new IllegalArgumentException("La facultad es la raíz de la estructura y no se puede eliminar");
         }
     }
 
@@ -393,7 +393,7 @@ public class PlataformaEducativa {
         try {
             return Integer.parseInt(texto.trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("El valor de " + campo + " debe ser un numero entero");
+            throw new IllegalArgumentException("El valor de " + campo + " debe ser un número entero");
         }
     }
 }

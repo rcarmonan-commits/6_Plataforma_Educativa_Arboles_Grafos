@@ -14,7 +14,7 @@ public class PrerrequisitoCircularException extends RuntimeException {
     private final transient List<Asignatura> ciclo;
 
     public PrerrequisitoCircularException(List<Asignatura> ciclo) {
-        super("El prerrequisito crearia un ciclo: " + ciclo.stream()
+        super("El prerrequisito crearía un ciclo: " + ciclo.stream()
                 .map(Asignatura::getCodigo)
                 .collect(Collectors.joining(" -> ")));
         this.ciclo = List.copyOf(ciclo);

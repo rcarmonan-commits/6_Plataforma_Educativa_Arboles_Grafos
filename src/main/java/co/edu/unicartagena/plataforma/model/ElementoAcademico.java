@@ -38,7 +38,7 @@ public abstract class ElementoAcademico implements Identificable {
 
     public void setNombre(String nombre) {
         if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre no puede estar vacio");
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
         }
         this.nombre = nombre.trim();
     }
@@ -46,7 +46,7 @@ public abstract class ElementoAcademico implements Identificable {
     /** Los codigos se comparan sin importar mayusculas ni espacios sobrantes. */
     public static String normalizarCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
-            throw new IllegalArgumentException("El codigo no puede estar vacio");
+            throw new IllegalArgumentException("El código no puede estar vacío");
         }
         return codigo.trim().toUpperCase();
     }
