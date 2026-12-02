@@ -8,6 +8,7 @@ import co.edu.unicartagena.plataforma.model.NivelAcademico;
 import co.edu.unicartagena.plataforma.model.Programa;
 import co.edu.unicartagena.plataforma.model.Semestre;
 import co.edu.unicartagena.plataforma.model.UnidadAcademica;
+import co.edu.unicartagena.plataforma.service.DibujoSvg;
 import co.edu.unicartagena.plataforma.service.ExportadorDiagramas;
 import co.edu.unicartagena.plataforma.service.PlataformaEducativa;
 import co.edu.unicartagena.plataforma.service.PrerrequisitoCircularException;
@@ -576,8 +577,14 @@ public class MenuPlataforma {
             Path grafo = carpeta.resolve("grafo.mmd");
             Files.writeString(arbol, ExportadorDiagramas.arbolMermaid(plataforma), StandardCharsets.UTF_8);
             Files.writeString(grafo, ExportadorDiagramas.grafoMermaid(plataforma), StandardCharsets.UTF_8);
-            consola.exito("Generados " + arbol.toAbsolutePath() + " y " + grafo.toAbsolutePath());
-            consola.nota("Se pueden ver en https://mermaid.live o en GitHub dentro de un bloque ```mermaid.");
+            Path arbolSvg = carpeta.resolve("arbol.svg");
+            Path grafoSvg = carpeta.resolve("grafo.svg");
+            Files.writeString(arbolSvg, DibujoSvg.arbol(plataforma), StandardCharsets.UTF_8);
+            Files.writeString(grafoSvg, DibujoSvg.grafo(plataforma), StandardCharsets.UTF_8);
+            consola.exito("Generados en " + carpeta.toAbsolutePath() + ":");
+            consola.escribir("      arbol.svg y grafo.svg   imágenes listas para abrir en el navegador");
+            consola.escribir("      arbol.mmd y grafo.mmd   fuente Mermaid (https://mermaid.live)");
+            consola.nota("Las imágenes reflejan el estado actual: si se modifica la estructura, cambian.");
         } catch (IOException e) {
             consola.error("No se pudieron escribir los diagramas: " + e.getMessage());
         }
