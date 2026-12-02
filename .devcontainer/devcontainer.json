@@ -1,0 +1,10 @@
+{
+  "name": "Plataforma Educativa - Arboles y Grafos",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "postCreateCommand": "chmod +x mvnw run.sh && ./mvnw -q package",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack"]
+    }
+  }
+}
