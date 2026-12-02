@@ -1,0 +1,58 @@
+flowchart LR
+    subgraph G0["ISW · Semestre I"]
+        IPR["IPR<br/>Introducción a la Programación"]
+        CDI["CDI<br/>Cálculo Diferencial"]
+        MDI["MDI<br/>Matemáticas Discretas"]
+        LEC["LEC<br/>Lectura y Escritura Académica"]
+    end
+    subgraph G1["ISW · Semestre II"]
+        POO["POO<br/>Programación Orientada a Objetos"]
+        CIN["CIN<br/>Cálculo Integral"]
+        ALI["ALI<br/>Álgebra Lineal"]
+        FME["FME<br/>Física Mecánica"]
+    end
+    subgraph G2["ISW · Semestre III"]
+        EDD["EDD<br/>Estructuras de Datos"]
+        BD1["BD1<br/>Bases de Datos I"]
+        CVE["CVE<br/>Cálculo Vectorial"]
+        PYE["PYE<br/>Probabilidad y Estadística"]
+    end
+    subgraph G3["ISW · Semestre IV"]
+        AAL["AAL<br/>Análisis de Algoritmos"]
+        IS1["IS1<br/>Ingeniería de Software I"]
+        BD2["BD2<br/>Bases de Datos II"]
+        SOP["SOP<br/>Sistemas Operativos"]
+        ETI["ETI<br/>Ética Profesional"]
+    end
+    subgraph G4["ICV · Semestre I"]
+        DIB["DIB<br/>Dibujo de Ingeniería"]
+        GEO["GEO<br/>Geometría Descriptiva"]
+        QUI["QUI<br/>Química General"]
+    end
+    subgraph G5["ICV · Semestre II"]
+        TOP["TOP<br/>Topografía"]
+        EST["EST<br/>Estática"]
+        MAT["MAT<br/>Materiales de Construcción"]
+    end
+    IPR --> POO
+    CDI --> CIN
+    CDI --> FME
+    MDI --> ALI
+    MDI --> EDD
+    MDI --> AAL
+    LEC --> IS1
+    POO --> EDD
+    POO --> BD1
+    POO --> IS1
+    CIN --> CVE
+    CIN --> PYE
+    ALI --> CVE
+    EDD --> AAL
+    EDD --> SOP
+    BD1 --> BD2
+    BD1 --> IS1
+    PYE --> AAL
+    DIB --> TOP
+    GEO --> TOP
+    GEO --> EST
+    QUI --> MAT
