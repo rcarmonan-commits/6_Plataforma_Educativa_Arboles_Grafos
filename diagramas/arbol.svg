@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1208" height="1328" viewBox="0 0 1208 1328" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d4a57"/></marker></defs>
+<rect width="1208" height="1328" fill="#ffffff"/>
+<path d="M203 842.3 H231.0 V514.5 H257" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M203 842.3 H231.0 V1170.0 H257" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M442 514.5 H470.0 V112.0 H496" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M442 514.5 H470.0 V365.0 H496" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M442 514.5 H470.0 V675.5 H496" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M442 514.5 H470.0 V917.0 H496" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M593 112.0 H636.0 V43.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M593 112.0 H636.0 V89.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M593 112.0 H636.0 V135.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M593 112.0 H636.0 V181.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 365.0 H636.0 V273.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 365.0 H636.0 V365.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 365.0 H636.0 V411.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 365.0 H636.0 V457.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M920 273.0 H948.0 V227.0 H974" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M920 273.0 H948.0 V273.0 H974" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M920 273.0 H948.0 V319.0 H974" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M608 675.5 H636.0 V572.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M608 675.5 H636.0 V687.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M608 675.5 H636.0 V733.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M608 675.5 H636.0 V779.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M832 572.0 H948.0 V503.0 H974" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M832 572.0 H948.0 V549.0 H974" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M832 572.0 H948.0 V595.0 H974" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M832 572.0 H948.0 V641.0 H974" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 917.0 H636.0 V825.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 917.0 H636.0 V871.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 917.0 H636.0 V917.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 917.0 H636.0 V963.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 917.0 H636.0 V1009.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M398 1170.0 H470.0 V1101.0 H496" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M398 1170.0 H470.0 V1239.0 H496" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M593 1101.0 H636.0 V1055.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M593 1101.0 H636.0 V1101.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M593 1101.0 H636.0 V1147.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 1239.0 H636.0 V1193.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 1239.0 H636.0 V1239.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M601 1239.0 H636.0 V1285.0 H662" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<path d="M759 1193.0 H948.0 V1193.0 H974" fill="none" stroke="#5b6b7b" stroke-width="1.4" marker-end="url(#flecha)"/>
+<rect x="20.0" y="822.3" width="183" height="40" rx="6" fill="#1f4e79" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="111.5" y="838.3" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">FING</text>
+<text x="111.5" y="854.3" font-size="12" fill="#ffffff" text-anchor="middle">Facultad de Ingeniería</text>
+<rect x="259.0" y="494.5" width="183" height="40" rx="6" fill="#2e75b6" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="350.5" y="510.5" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">ISW</text>
+<text x="350.5" y="526.5" font-size="12" fill="#ffffff" text-anchor="middle">Ingeniería de Software</text>
+<rect x="498.0" y="92.0" width="95" height="40" rx="6" fill="#9dc3e6" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="545.5" y="108.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">ISW-S1</text>
+<text x="545.5" y="124.0" font-size="12" fill="#0b2540" text-anchor="middle">Semestre I</text>
+<rect x="664.0" y="23.0" width="241" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="784.5" y="39.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">IPR</text>
+<text x="784.5" y="55.0" font-size="12" fill="#0b2540" text-anchor="middle">Introducción a la Programación</text>
+<rect x="664.0" y="69.0" width="161" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="744.5" y="85.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">CDI</text>
+<text x="744.5" y="101.0" font-size="12" fill="#0b2540" text-anchor="middle">Cálculo Diferencial</text>
+<rect x="664.0" y="115.0" width="176" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="752.0" y="131.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">MDI</text>
+<text x="752.0" y="147.0" font-size="12" fill="#0b2540" text-anchor="middle">Matemáticas Discretas</text>
+<rect x="664.0" y="161.0" width="234" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="781.0" y="177.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">LEC</text>
+<text x="781.0" y="193.0" font-size="12" fill="#0b2540" text-anchor="middle">Lectura y Escritura Académica</text>
+<rect x="498.0" y="345.0" width="103" height="40" rx="6" fill="#9dc3e6" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="549.5" y="361.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">ISW-S2</text>
+<text x="549.5" y="377.0" font-size="12" fill="#0b2540" text-anchor="middle">Semestre II</text>
+<rect x="664.0" y="253.0" width="256" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="792.0" y="269.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">POO</text>
+<text x="792.0" y="285.0" font-size="12" fill="#0b2540" text-anchor="middle">Programación Orientada a Objetos</text>
+<rect x="976.0" y="207.0" width="139" height="40" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="1045.5" y="223.0" font-size="12.5" font-weight="bold" fill="#333333" text-anchor="middle">POO-U1</text>
+<text x="1045.5" y="239.0" font-size="12" fill="#333333" text-anchor="middle">Clases y objetos</text>
+<rect x="976.0" y="253.0" width="190" height="40" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="1071.0" y="269.0" font-size="12.5" font-weight="bold" fill="#333333" text-anchor="middle">POO-U2</text>
+<text x="1071.0" y="285.0" font-size="12" fill="#333333" text-anchor="middle">Herencia y polimorfismo</text>
+<rect x="976.0" y="299.0" width="205" height="40" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="1078.5" y="315.0" font-size="12.5" font-weight="bold" fill="#333333" text-anchor="middle">POO-U3</text>
+<text x="1078.5" y="331.0" font-size="12" fill="#333333" text-anchor="middle">Excepciones y colecciones</text>
+<rect x="664.0" y="345.0" width="139" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="733.5" y="361.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">CIN</text>
+<text x="733.5" y="377.0" font-size="12" fill="#0b2540" text-anchor="middle">Cálculo Integral</text>
+<rect x="664.0" y="391.0" width="125" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="726.5" y="407.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">ALI</text>
+<text x="726.5" y="423.0" font-size="12" fill="#0b2540" text-anchor="middle">Álgebra Lineal</text>
+<rect x="664.0" y="437.0" width="132" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="730.0" y="453.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">FME</text>
+<text x="730.0" y="469.0" font-size="12" fill="#0b2540" text-anchor="middle">Física Mecánica</text>
+<rect x="498.0" y="655.5" width="110" height="40" rx="6" fill="#9dc3e6" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="553.0" y="671.5" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">ISW-S3</text>
+<text x="553.0" y="687.5" font-size="12" fill="#0b2540" text-anchor="middle">Semestre III</text>
+<rect x="664.0" y="552.0" width="168" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="748.0" y="568.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">EDD</text>
+<text x="748.0" y="584.0" font-size="12" fill="#0b2540" text-anchor="middle">Estructuras de Datos</text>
+<rect x="976.0" y="483.0" width="212" height="40" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="1082.0" y="499.0" font-size="12.5" font-weight="bold" fill="#333333" text-anchor="middle">EDD-U1</text>
+<text x="1082.0" y="515.0" font-size="12" fill="#333333" text-anchor="middle">Complejidad y recursividad</text>
+<rect x="976.0" y="529.0" width="168" height="40" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="1060.0" y="545.0" font-size="12.5" font-weight="bold" fill="#333333" text-anchor="middle">EDD-U2</text>
+<text x="1060.0" y="561.0" font-size="12" fill="#333333" text-anchor="middle">Estructuras lineales</text>
+<rect x="976.0" y="575.0" width="161" height="40" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="1056.5" y="591.0" font-size="12.5" font-weight="bold" fill="#333333" text-anchor="middle">EDD-U3</text>
+<text x="1056.5" y="607.0" font-size="12" fill="#333333" text-anchor="middle">Colecciones de Java</text>
+<rect x="976.0" y="621.0" width="139" height="40" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="1045.5" y="637.0" font-size="12.5" font-weight="bold" fill="#333333" text-anchor="middle">EDD-U4</text>
+<text x="1045.5" y="653.0" font-size="12" fill="#333333" text-anchor="middle">Árboles y grafos</text>
+<rect x="664.0" y="667.0" width="139" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="733.5" y="683.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">BD1</text>
+<text x="733.5" y="699.0" font-size="12" fill="#0b2540" text-anchor="middle">Bases de Datos I</text>
+<rect x="664.0" y="713.0" width="147" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="737.5" y="729.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">CVE</text>
+<text x="737.5" y="745.0" font-size="12" fill="#0b2540" text-anchor="middle">Cálculo Vectorial</text>
+<rect x="664.0" y="759.0" width="212" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="770.0" y="775.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">PYE</text>
+<text x="770.0" y="791.0" font-size="12" fill="#0b2540" text-anchor="middle">Probabilidad y Estadística</text>
+<rect x="498.0" y="897.0" width="103" height="40" rx="6" fill="#9dc3e6" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="549.5" y="913.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">ISW-S4</text>
+<text x="549.5" y="929.0" font-size="12" fill="#0b2540" text-anchor="middle">Semestre IV</text>
+<rect x="664.0" y="805.0" width="183" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="755.5" y="821.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">AAL</text>
+<text x="755.5" y="837.0" font-size="12" fill="#0b2540" text-anchor="middle">Análisis de Algoritmos</text>
+<rect x="664.0" y="851.0" width="198" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="763.0" y="867.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">IS1</text>
+<text x="763.0" y="883.0" font-size="12" fill="#0b2540" text-anchor="middle">Ingeniería de Software I</text>
+<rect x="664.0" y="897.0" width="147" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="737.5" y="913.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">BD2</text>
+<text x="737.5" y="929.0" font-size="12" fill="#0b2540" text-anchor="middle">Bases de Datos II</text>
+<rect x="664.0" y="943.0" width="161" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="744.5" y="959.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">SOP</text>
+<text x="744.5" y="975.0" font-size="12" fill="#0b2540" text-anchor="middle">Sistemas Operativos</text>
+<rect x="664.0" y="989.0" width="147" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="737.5" y="1005.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">ETI</text>
+<text x="737.5" y="1021.0" font-size="12" fill="#0b2540" text-anchor="middle">Ética Profesional</text>
+<rect x="259.0" y="1150.0" width="139" height="40" rx="6" fill="#2e75b6" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="328.5" y="1166.0" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">ICV</text>
+<text x="328.5" y="1182.0" font-size="12" fill="#ffffff" text-anchor="middle">Ingeniería Civil</text>
+<rect x="498.0" y="1081.0" width="95" height="40" rx="6" fill="#9dc3e6" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="545.5" y="1097.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">ICV-S1</text>
+<text x="545.5" y="1113.0" font-size="12" fill="#0b2540" text-anchor="middle">Semestre I</text>
+<rect x="664.0" y="1035.0" width="168" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="748.0" y="1051.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">DIB</text>
+<text x="748.0" y="1067.0" font-size="12" fill="#0b2540" text-anchor="middle">Dibujo de Ingeniería</text>
+<rect x="664.0" y="1081.0" width="176" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="752.0" y="1097.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">GEO</text>
+<text x="752.0" y="1113.0" font-size="12" fill="#0b2540" text-anchor="middle">Geometría Descriptiva</text>
+<rect x="664.0" y="1127.0" width="132" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="730.0" y="1143.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">QUI</text>
+<text x="730.0" y="1159.0" font-size="12" fill="#0b2540" text-anchor="middle">Química General</text>
+<rect x="498.0" y="1219.0" width="103" height="40" rx="6" fill="#9dc3e6" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="549.5" y="1235.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">ICV-S2</text>
+<text x="549.5" y="1251.0" font-size="12" fill="#0b2540" text-anchor="middle">Semestre II</text>
+<rect x="664.0" y="1173.0" width="95" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="711.5" y="1189.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">TOP</text>
+<text x="711.5" y="1205.0" font-size="12" fill="#0b2540" text-anchor="middle">Topografía</text>
+<rect x="976.0" y="1173.0" width="103" height="40" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="1027.5" y="1189.0" font-size="12.5" font-weight="bold" fill="#333333" text-anchor="middle">TOP-U1</text>
+<text x="1027.5" y="1205.0" font-size="12" fill="#333333" text-anchor="middle">Planimetría</text>
+<rect x="664.0" y="1219.0" width="81" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="704.5" y="1235.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">EST</text>
+<text x="704.5" y="1251.0" font-size="12" fill="#0b2540" text-anchor="middle">Estática</text>
+<rect x="664.0" y="1265.0" width="212" height="40" rx="6" fill="#deebf7" stroke="#1f4e79" stroke-width="1.3"/>
+<text x="770.0" y="1281.0" font-size="12.5" font-weight="bold" fill="#0b2540" text-anchor="middle">MAT</text>
+<text x="770.0" y="1297.0" font-size="12" fill="#0b2540" text-anchor="middle">Materiales de Construcción</text>
+</svg>

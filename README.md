@@ -37,50 +37,11 @@ Es **el mismo objeto** en las dos estructuras.
 - **Recorridos:** preorden y postorden (profundidad, recursivos) y por niveles (anchura, con `Queue`).
 - **Dibujo:** [TreePrinter](src/main/java/co/edu/unicartagena/plataforma/tree/TreePrinter.java) con `├──`, `└──` y `│`.
 
-Árbol real de la aplicación (opción 2 del menú): **40 nodos, 5 niveles, altura 4, 28 hojas**.
+Árbol real de la aplicación: **40 nodos, 5 niveles, altura 4, 28 hojas**. La imagen la genera la propia
+aplicación (opción 25 del menú, clase `DibujoSvg`) y conserva el orden de los hijos, el mismo que se ve en la
+opción 2 y en el recorrido en preorden.
 
-```text
-[Facultad] FING - Facultad de Ingeniería
-├── [Programa] ISW - Ingeniería de Software
-│   ├── [Semestre] ISW-S1 - Semestre I
-│   │   ├── [Asignatura] IPR - Introducción a la Programación
-│   │   ├── [Asignatura] CDI - Cálculo Diferencial
-│   │   ├── [Asignatura] MDI - Matemáticas Discretas
-│   │   └── [Asignatura] LEC - Lectura y Escritura Académica
-│   ├── [Semestre] ISW-S2 - Semestre II
-│   │   ├── [Asignatura] POO - Programación Orientada a Objetos
-│   │   │   ├── [Unidad] POO-U1 - Clases y objetos
-│   │   │   ├── [Unidad] POO-U2 - Herencia y polimorfismo
-│   │   │   └── [Unidad] POO-U3 - Excepciones y colecciones
-│   │   ├── [Asignatura] CIN - Cálculo Integral
-│   │   ├── [Asignatura] ALI - Álgebra Lineal
-│   │   └── [Asignatura] FME - Física Mecánica
-│   ├── [Semestre] ISW-S3 - Semestre III
-│   │   ├── [Asignatura] EDD - Estructuras de Datos
-│   │   │   ├── [Unidad] EDD-U1 - Complejidad y recursividad
-│   │   │   ├── [Unidad] EDD-U2 - Estructuras lineales
-│   │   │   ├── [Unidad] EDD-U3 - Colecciones de Java
-│   │   │   └── [Unidad] EDD-U4 - Árboles y grafos
-│   │   ├── [Asignatura] BD1 - Bases de Datos I
-│   │   ├── [Asignatura] CVE - Cálculo Vectorial
-│   │   └── [Asignatura] PYE - Probabilidad y Estadística
-│   └── [Semestre] ISW-S4 - Semestre IV
-│       ├── [Asignatura] AAL - Análisis de Algoritmos
-│       ├── [Asignatura] IS1 - Ingeniería de Software I
-│       ├── [Asignatura] BD2 - Bases de Datos II
-│       ├── [Asignatura] SOP - Sistemas Operativos
-│       └── [Asignatura] ETI - Ética Profesional
-└── [Programa] ICV - Ingeniería Civil
-    ├── [Semestre] ICV-S1 - Semestre I
-    │   ├── [Asignatura] DIB - Dibujo de Ingeniería
-    │   ├── [Asignatura] GEO - Geometría Descriptiva
-    │   └── [Asignatura] QUI - Química General
-    └── [Semestre] ICV-S2 - Semestre II
-        ├── [Asignatura] TOP - Topografía
-        │   └── [Unidad] TOP-U1 - Planimetría
-        ├── [Asignatura] EST - Estática
-        └── [Asignatura] MAT - Materiales de Construcción
-```
+![Árbol de la estructura académica](docs/img/arbol.png)
 
 ## 3. Diseño del grafo
 
@@ -102,68 +63,11 @@ Es **el mismo objeto** en las dos estructuras.
 - **Integración con el árbol:** al registrar un prerrequisito se consulta el árbol para advertir si el prerrequisito
   está en un semestre igual o posterior, o en otro programa.
 
-Grafo real de la aplicación (diagrama generado por la opción 25 del menú): **23 vértices y 22 aristas**.
+Grafo real de la aplicación: **23 vértices y 22 aristas**. Cada flecha va del prerrequisito a la asignatura que
+lo exige. Las asignaturas están en la columna de su semestre y en la banda de su programa, tal como aparecen en el
+árbol; la caja punteada es la asignatura aislada.
 
-```mermaid
-flowchart LR
-    subgraph G0["ISW · Semestre I"]
-        IPR["IPR<br/>Introducción a la Programación"]
-        CDI["CDI<br/>Cálculo Diferencial"]
-        MDI["MDI<br/>Matemáticas Discretas"]
-        LEC["LEC<br/>Lectura y Escritura Académica"]
-    end
-    subgraph G1["ISW · Semestre II"]
-        POO["POO<br/>Programación Orientada a Objetos"]
-        CIN["CIN<br/>Cálculo Integral"]
-        ALI["ALI<br/>Álgebra Lineal"]
-        FME["FME<br/>Física Mecánica"]
-    end
-    subgraph G2["ISW · Semestre III"]
-        EDD["EDD<br/>Estructuras de Datos"]
-        BD1["BD1<br/>Bases de Datos I"]
-        CVE["CVE<br/>Cálculo Vectorial"]
-        PYE["PYE<br/>Probabilidad y Estadística"]
-    end
-    subgraph G3["ISW · Semestre IV"]
-        AAL["AAL<br/>Análisis de Algoritmos"]
-        IS1["IS1<br/>Ingeniería de Software I"]
-        BD2["BD2<br/>Bases de Datos II"]
-        SOP["SOP<br/>Sistemas Operativos"]
-        ETI["ETI<br/>Ética Profesional"]
-    end
-    subgraph G4["ICV · Semestre I"]
-        DIB["DIB<br/>Dibujo de Ingeniería"]
-        GEO["GEO<br/>Geometría Descriptiva"]
-        QUI["QUI<br/>Química General"]
-    end
-    subgraph G5["ICV · Semestre II"]
-        TOP["TOP<br/>Topografía"]
-        EST["EST<br/>Estática"]
-        MAT["MAT<br/>Materiales de Construcción"]
-    end
-    IPR --> POO
-    CDI --> CIN
-    CDI --> FME
-    MDI --> ALI
-    MDI --> EDD
-    MDI --> AAL
-    LEC --> IS1
-    POO --> EDD
-    POO --> BD1
-    POO --> IS1
-    CIN --> CVE
-    CIN --> PYE
-    ALI --> CVE
-    EDD --> AAL
-    EDD --> SOP
-    BD1 --> BD2
-    BD1 --> IS1
-    PYE --> AAL
-    DIB --> TOP
-    GEO --> TOP
-    GEO --> EST
-    QUI --> MAT
-```
+![Grafo de prerrequisitos](docs/img/grafo.png)
 
 Lo que estos datos permiten demostrar:
 
@@ -178,7 +82,15 @@ Lo que estos datos permiten demostrar:
 | Ciclo detectado | Registrar `AAL → IPR` se rechaza: `IPR → POO → EDD → AAL → IPR` |
 | Grupos sin relación | Software, `ETI`, `{DIB, TOP, GEO, EST}` y `{QUI, MAT}` |
 
-## 4. Cómo ejecutarlo
+## 4. Diagrama de clases
+
+![Diagrama de clases](docs/img/clases.png)
+
+El menú (`ui`) solo conversa con `PlataformaEducativa` (`service`), que contiene el árbol (`Tree<ElementoAcademico>`)
+y el grafo (`Graph<Asignatura>`). Cómo leerlo y un recorrido de ejemplo desde el menú hasta el modelo:
+[docs/diagrama-clases.md](docs/diagrama-clases.md).
+
+## 5. Cómo ejecutarlo
 
 Requisito: **JDK 17 o posterior**. Maven **no** hace falta: el proyecto trae Maven Wrapper.
 
@@ -193,9 +105,9 @@ Requisito: **JDK 17 o posterior**. Maven **no** hace falta: el proyecto trae Mav
 Los scripts buscan el JDK en `JAVA_HOME`, en el `PATH` y en las carpetas de instalación habituales, y
 ajustan la consola a UTF-8 solo mientras corre la aplicación.
 
-Pruebas automáticas: `.\mvnw.cmd test` (Windows) o `./mvnw test`. Son **43 pruebas JUnit 5**: árbol, grafo e integración.
+Pruebas automáticas: `.\mvnw.cmd test` (Windows) o `./mvnw test`. Son **46 pruebas JUnit 5**: árbol, grafo, integración y dibujos.
 
-## 5. Menú
+## 6. Menú
 
 | # | Opción | Estructura |
 |---|---|---|
@@ -223,16 +135,16 @@ Pruebas automáticas: `.\mvnw.cmd test` (Windows) o `./mvnw test`. Son **43 prue
 | 22 | Grupos de asignaturas sin relación entre sí | Grafo: componentes |
 | 23 | Información completa del sistema | Ambos, incluida la lista de adyacencia |
 | 24 | Comparar BFS y DFS desde la misma asignatura | Grafo |
-| 25 | Exportar diagramas (Mermaid) | Ambos, a la carpeta `diagramas/` |
+| 25 | Exportar diagramas | Ambos: imágenes SVG y fuente Mermaid en la carpeta `diagramas/` |
 
-## 6. Organización del código
+## 7. Organización del código
 
 ```text
 src/main/java/co/edu/unicartagena/plataforma/
 ├── model/     Entidades del dominio: Facultad, Programa, Semestre, Asignatura, UnidadAcademica
 ├── tree/      Árbol general propio: TreeNode, Tree, TreeVisit, TreePrinter, Identificable
 ├── graph/     Grafo dirigido propio con lista de adyacencia: Graph, GraphVisit
-├── service/   Lógica que integra ambas estructuras: PlataformaEducativa, ExportadorDiagramas
+├── service/   Lógica que integra ambas estructuras: PlataformaEducativa, DibujoSvg, ExportadorDiagramas
 ├── data/      Datos de demostración de la facultad: DatosIniciales
 ├── ui/        Interacción por consola: MenuPlataforma, Consola
 └── Main.java  Solo conecta datos y menú
