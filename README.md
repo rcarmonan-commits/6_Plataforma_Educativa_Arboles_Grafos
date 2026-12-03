@@ -105,7 +105,7 @@ Requisito: **JDK 17 o posterior**. Maven **no** hace falta: el proyecto trae Mav
 Los scripts buscan el JDK en `JAVA_HOME`, en el `PATH` y en las carpetas de instalación habituales, y
 ajustan la consola a UTF-8 solo mientras corre la aplicación.
 
-Pruebas automáticas: `.\mvnw.cmd test` (Windows) o `./mvnw test`. Son **46 pruebas JUnit 5**: árbol, grafo, integración y dibujos.
+Pruebas automáticas: `.\mvnw.cmd test` (Windows) o `./mvnw test`. Son **47 pruebas JUnit 5**: árbol, grafo, integración, dibujos y lectura de la consola.
 
 ## 6. Menú
 

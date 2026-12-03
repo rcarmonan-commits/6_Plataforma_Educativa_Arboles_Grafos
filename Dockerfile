@@ -18,4 +18,4 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/plataforma-educativa.jar app.jar
 ENV LANG=C.UTF-8
-ENTRYPOINT ["java", "-Xmx256m", "-Dstdout.encoding=UTF-8", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-Xmx256m", "-Dstdout.encoding=UTF-8", "-Dstdin.encoding=UTF-8", "-jar", "app.jar"]

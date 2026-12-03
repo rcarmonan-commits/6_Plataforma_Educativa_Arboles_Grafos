@@ -20,13 +20,22 @@ public class Consola {
         this.salida = out;
     }
 
-    /** En Windows la consola puede no ser UTF-8; se lee con la codificacion que usa. */
-    private static Charset charsetDeEntrada() {
-        if (System.console() != null) {
-            return System.console().charset();
+    /**
+     * Se lee con la misma codificacion con la que se escribe. En Windows la consola
+     * puede no ser UTF-8, y desde JDK 22 {@code System.console()} existe aunque la
+     * entrada llegue por tuberia o desde el IDE, con una codificacion que no
+     * corresponde a lo que se escribe: por eso no se usa. Orden: stdin.encoding,
+     * stdout.encoding (que la JVM ajusta a la consola y los scripts fijan en UTF-8)
+     * y, al final, la codificacion por defecto.
+     */
+    static Charset charsetDeEntrada() {
+        for (String propiedad : new String[]{"stdin.encoding", "stdout.encoding", "sun.stdout.encoding"}) {
+            String valor = System.getProperty(propiedad);
+            if (valor != null && Charset.isSupported(valor)) {
+                return Charset.forName(valor);
+            }
         }
-        String stdout = System.getProperty("stdout.encoding");
-        return stdout != null ? Charset.forName(stdout) : Charset.defaultCharset();
+        return Charset.defaultCharset();
     }
 
     public void escribir(String texto) {

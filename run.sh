@@ -39,4 +39,4 @@ else
   sh ./mvnw -q package -DskipTests
 fi
 
-exec "$JAVA_BIN" -Xmx256m -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -jar target/plataforma-educativa.jar "$@"
+exec "$JAVA_BIN" -Xmx256m -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dstdin.encoding=UTF-8 -jar target/plataforma-educativa.jar "$@"

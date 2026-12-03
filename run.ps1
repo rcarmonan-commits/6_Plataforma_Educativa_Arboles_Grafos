@@ -74,7 +74,7 @@ try {
     [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false
     [Console]::InputEncoding = New-Object System.Text.UTF8Encoding $false
     # Las propiedades -D van entre comillas: PowerShell 5.1 las parte en el punto.
-    & (Join-Path $jdk 'bin\java.exe') '-Xmx256m' '-Dstdout.encoding=UTF-8' '-Dstderr.encoding=UTF-8' `
+    & (Join-Path $jdk 'bin\java.exe') '-Xmx256m' '-Dstdout.encoding=UTF-8' '-Dstderr.encoding=UTF-8' '-Dstdin.encoding=UTF-8' `
         -jar "$PSScriptRoot\target\plataforma-educativa.jar" @args
 } finally {
     [Console]::OutputEncoding = $salidaAnterior
