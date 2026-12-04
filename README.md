@@ -9,6 +9,8 @@ Una sola aplicación Java de consola que administra la **estructura académica**
 La asignatura es el punto de unión: es un nodo del árbol y, a la vez, un vértice del grafo.
 Es **el mismo objeto** en las dos estructuras.
 
+**Informe completo (PDF):** [docs/informe/Informe_ED_U4_Plataforma_Educativa.pdf](docs/informe/Informe_ED_U4_Plataforma_Educativa.pdf)
+
 ---
 
 ## 1. Por qué un árbol y por qué un grafo
